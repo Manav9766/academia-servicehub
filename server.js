@@ -523,6 +523,10 @@ app.use((err, req, res, next) => {
     return res.status(400).send("Malformed request body.");
   }
 
+  if (err.type === "entity.too.large" && err.status === 413) {
+    return res.status(413).send("Request body is too large.");
+  }
+
   if (err.message && err.message.startsWith("Unsupported file type")) {
     return res.status(400).send(err.message);
   }
