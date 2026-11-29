@@ -59,7 +59,7 @@ These credentials are intended for local/demo use only.
 
 ## Data and uploads
 
-Application data is stored in `data/db.json`. The server creates the data and upload directories when needed. Attachments are uploaded through Cloudinary, so valid Cloudinary credentials are required for that feature. Uploads are limited to 10 MB per file and accept PNG, JPG/JPEG, PDF, DOC, and DOCX files.
+Application data is stored in `data/db.json`. The server creates the data and upload directories when needed. Attachments are uploaded through Cloudinary, so valid Cloudinary credentials are required for that feature. Uploaded attachments are stored by a third-party service, and the application saves their delivery URLs rather than proxying downloads through its role checks. Do not upload confidential student records or other sensitive documents to this demo; possession of a publicly accessible delivery URL may allow access without signing in to the portal. Uploads are limited to 10 MB per file and accept PNG, JPG/JPEG, PDF, DOC, and DOCX files.
 
 ### Reset local demo data
 
