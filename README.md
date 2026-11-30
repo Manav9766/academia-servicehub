@@ -14,10 +14,10 @@ A role-based student services portal built with Node.js and Express. The applica
 2. Install dependencies:
 
    ```bash
-   npm ci
+   npm install
    ```
 
-   `npm ci` installs the versions recorded in `package-lock.json` without rewriting the lockfile. Use `npm install` when intentionally adding or updating dependencies.
+   This repository does not currently include a `package-lock.json`, so `npm ci` cannot be used for a fresh checkout. Use `npm install` to resolve and install the dependencies declared in `package.json`.
 
 3. Copy the provided environment template to `.env`:
 
