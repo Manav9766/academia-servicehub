@@ -96,4 +96,4 @@ This repository is a course/demo application, not a production-ready authenticat
 - `npm start` runs `node server.js`.
 - The default port is `3000` unless `PORT` is set.
 - Keep `.env` and other credentials out of version control.
-- `node_modules/` should not be committed; dependencies should be restored with `npm ci` from `package-lock.json`.
+- `node_modules/` should not be committed; dependencies should be restored with `npm install`; this repository does not currently include a `package-lock.json`.
