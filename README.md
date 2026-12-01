@@ -14,10 +14,10 @@ A role-based student services portal built with Node.js and Express. The applica
 2. Install dependencies:
 
    ```bash
-   npm install
+   npm ci
    ```
 
-   This repository does not currently include a `package-lock.json`, so `npm ci` cannot be used for a fresh checkout. Use `npm install` to resolve and install the dependencies declared in `package.json`.
+   The repository includes a `package-lock.json`, so `npm ci` installs the locked dependency tree for a reproducible fresh checkout.
 
 3. Copy the provided environment template to `.env`:
 
@@ -84,6 +84,7 @@ Login sessions use the default in-memory `express-session` store. Restarting the
 ├── views/          # HTML views for role-based workflows
 ├── server.js       # Express application and routes
 ├── package.json    # Dependencies and npm scripts
+├── package-lock.json # Locked dependency tree
 └── .gitignore
 ```
 
@@ -96,4 +97,4 @@ This repository is a course/demo application, not a production-ready authenticat
 - `npm start` runs `node server.js`.
 - The default port is `3000` unless `PORT` is set.
 - Keep `.env` and other credentials out of version control.
-- `node_modules/` should not be committed; dependencies should be restored with `npm install`; this repository does not currently include a `package-lock.json`.
+- `node_modules/` should not be committed; use `npm ci` for clean dependency installs from the committed lockfile.
