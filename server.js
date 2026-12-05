@@ -97,7 +97,7 @@ const storage = new CloudinaryStorage({
     return {
       folder: "academia-servicehub",
       resource_type: "auto",
-      public_id: `${Date.now()}-${safeBaseName}`,
+      public_id: `${crypto.randomUUID()}-${safeBaseName}`,
     };
   },
 });
