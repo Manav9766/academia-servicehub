@@ -95,6 +95,7 @@ This repository is a course/demo application, not a production-ready authenticat
 ## Development notes
 
 - `npm start` runs `node server.js`.
+- `npm run check` validates `server.js` syntax without starting the server or requiring Cloudinary credentials. It does not run functional tests.
 - The default port is `3000` unless `PORT` is set.
 - Keep `.env` and other credentials out of version control.
 - `node_modules/` should not be committed; use `npm ci` for clean dependency installs from the committed lockfile.
