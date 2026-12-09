@@ -513,6 +513,10 @@ app.post(
 app.use((err, req, res, next) => {
   console.error(err);
 
+  if (res.headersSent) {
+    return next(err);
+  }
+
   if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
     return res.status(400).send("Attachment is too large. Maximum size is 10 MB.");
   }
