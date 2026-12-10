@@ -347,7 +347,7 @@ app.post(
       typeof appointmentDate === "string" ? appointmentDate.trim() : "";
     const cleanedNotes = typeof notes === "string" ? notes.trim() : "";
 
-    if (!REQUEST_CATEGORIES.includes(service) || !cleanedAppointmentDate) {
+    if (!REQUEST_CATEGORIES.includes(service) || !cleanedAppointmentDate || !Number.isFinite(Date.parse(cleanedAppointmentDate))) {
       return res.status(400).send("Please provide a valid service and appointment date.");
     }
 
