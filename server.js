@@ -122,6 +122,9 @@ const upload = multer({
   },
 });
 
+// Avoid advertising the server framework in HTTP response headers.
+app.disable("x-powered-by");
+
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
