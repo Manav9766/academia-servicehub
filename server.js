@@ -176,7 +176,7 @@ function readDatabase() {
     const data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
 
     return {
-      users: Array.isArray(data.users) && data.users.length > 0
+      users: Array.isArray(data.users)
         ? data.users
         : DEFAULT_USERS.map((user) => ({ ...user })),
       requests: Array.isArray(data.requests)
