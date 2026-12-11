@@ -195,7 +195,10 @@ function readDatabase() {
 }
 
 function writeDatabase(data) {
-  fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
+  // Write beside the database first so a failed write cannot truncate the live file.
+  const temporaryFile = `${DATA_FILE}.tmp`;
+  fs.writeFileSync(temporaryFile, JSON.stringify(data, null, 2));
+  fs.renameSync(temporaryFile, DATA_FILE);
 }
 
 function getNextId(items) {
