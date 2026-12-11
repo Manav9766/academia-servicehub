@@ -517,7 +517,12 @@ app.post(
 );
 
 app.use((err, req, res, next) => {
-  console.error(err);
+  // Avoid logging parser errors that may contain raw request bodies (including credentials).
+  if (err.type === "entity.parse.failed" || err.type === "entity.too.large") {
+    console.error("Request body rejected:", err.type);
+  } else {
+    console.error(err);
+  }
 
   if (res.headersSent) {
     return next(err);
