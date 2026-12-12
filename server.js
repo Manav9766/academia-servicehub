@@ -175,10 +175,13 @@ function readDatabase() {
 
     const data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
 
+    // An existing database must not silently recreate default login credentials.
+    if (!Array.isArray(data.users)) {
+      throw new Error("Invalid database: users must be an array.");
+    }
+
     return {
-      users: Array.isArray(data.users)
-        ? data.users
-        : DEFAULT_USERS.map((user) => ({ ...user })),
+      users: data.users,
       requests: Array.isArray(data.requests)
         ? data.requests.map((request) => ({
             ...request,
