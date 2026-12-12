@@ -180,15 +180,17 @@ function readDatabase() {
       throw new Error("Invalid database: users must be an array.");
     }
 
+    if (!Array.isArray(data.requests) || !Array.isArray(data.appointments)) {
+      throw new Error("Invalid database: requests and appointments must be arrays.");
+    }
+
     return {
       users: data.users,
-      requests: Array.isArray(data.requests)
-        ? data.requests.map((request) => ({
-            ...request,
-            status: normalizeRequestStatus(request.status),
-          }))
-        : [],
-      appointments: Array.isArray(data.appointments) ? data.appointments : [],
+      requests: data.requests.map((request) => ({
+        ...request,
+        status: normalizeRequestStatus(request.status),
+      })),
+      appointments: data.appointments,
     };
   } catch (error) {
     console.error("Failed to read database:", error);
