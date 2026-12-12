@@ -69,7 +69,7 @@ This removes only local application data; it does not delete files already store
 
 ### Recover from an unreadable data file
 
-If `data/db.json` contains invalid JSON or cannot be read, requests that access stored data can fail instead of silently replacing existing records with demo data. Stop the server and **back up the file before making changes**. Check file permissions and JSON syntax, or restore a known-good backup. Only remove `data/db.json` if you intentionally want to reset local demo data as described above; doing so discards saved local records.
+If `data/db.json` contains invalid JSON, cannot be read, or has missing or non-array `users`, `requests`, or `appointments` collections, requests that access stored data can fail instead of silently replacing existing records with demo data. A valid empty collection is represented by `[]`; do not replace a missing collection with an empty array unless you have confirmed that no records need to be recovered. Stop the server and **back up the file before making changes**. Check file permissions and JSON syntax, or restore a known-good backup. Only remove `data/db.json` if you intentionally want to reset local demo data as described above; doing so discards saved local records.
 
 ### Session behavior
 
