@@ -73,7 +73,7 @@ If `data/db.json` contains invalid JSON, cannot be read, or has missing or non-a
 
 ### Session behavior
 
-Login sessions use the default in-memory `express-session` store. Restarting the Node.js process clears active sessions, so users must sign in again. The session cookie has a one-hour lifetime that is refreshed on activity; this does not make the in-memory store suitable for production use.
+Login sessions use the default in-memory `express-session` store. Restarting the Node.js process clears active sessions, so users must sign in again. The session cookie has a one-hour lifetime that is refreshed on activity; this does not make the in-memory store suitable for production use. Disabling an account prevents new logins but does not revoke existing sessions: protected routes currently trust the role stored in the session. Restart the demo server to clear all active sessions if immediate revocation is needed.
 
 ## Project structure
 
